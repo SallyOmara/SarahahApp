@@ -64,18 +64,15 @@ export const ForbiddenException = ({
 };
 
 export const globalHandlingError = (error, req, res, next) => {
-  const status = error.status
-    ? error.status
-    : error.cause
-      ? error.cause.status
-      : 500;
+  const status = error.status || error.cause?.status || 500;
   const mood = env.mood == "dev";
   const defaultMessage = "Something went wrong";
   const displayErrorMessage = error.message || defaultMessage;
-  const extra = error.extra || {};
+  const extra = error.cause?.extra || {};
   res.status(status).json({
     status,
     stack: mood ? error.stack : null,
     errorMessage: mood ? displayErrorMessage : defaultMessage,
+    extra,
   });
 };

@@ -4,12 +4,12 @@ export const findOne = async ({
   select = "",
   options = {},
 }) => {
-  let doc = await model.findOne(filter);
+  let doc = model.findOne(filter);
   if (select.length) {
-    doc.select(select);
+    doc = doc.select(select);
   }
   if (options.populate) {
-    doc.populate(options.populate);
+    doc = doc.populate(options.populate);
   }
   return doc;
 };
@@ -22,10 +22,10 @@ export const findAll = async ({
 }) => {
   let doc = await model.find(filter);
   if (select.length) {
-    doc.select(select);
+    doc = doc.select(select);
   }
   if (options.populate) {
-    doc.populate(options.populate);
+    doc = doc.populate(options.populate);
   }
   return doc;
 };

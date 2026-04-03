@@ -32,6 +32,8 @@ export const generateToken = (user) => {
 
 export const decodeToken = (token, decoded) => {
   let signature = undefined;
+  console.log(decoded);
+
   switch (decoded.aud) {
     case "Admin":
       signature = env.adminSignature;
@@ -40,7 +42,11 @@ export const decodeToken = (token, decoded) => {
       signature = env.userSignature;
       break;
   }
+  console.log(signature);
+
   let decodedData = jwt.verify(token, signature);
+  console.log("decodedData :", decodedData);
+
   return decodedData;
 };
 
@@ -56,17 +62,6 @@ export const decodeRefreshToken = (refreshToken) => {
       break;
   }
   let decodeData = jwt.verify(refreshToken, signature);
-  if (!decodeData) {
-    return UnauthorizedException({ message: "Unauthorized" });
-  }
-  switch (decodeData.aud) {
-    case "Admin":
-      signature = env.adminSignature;
-      break;
-    default:
-      signature = env.userSignature;
-      break;
-  }
   let accessToken = jwt.sign({ id: decodeData._id }, signature, {
     audience: decodeData.aud,
     expiresIn: "30m",

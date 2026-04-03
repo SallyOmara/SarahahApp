@@ -2,6 +2,7 @@ import mongoose from "mongoose";
 import { GenderEnums } from "../../common/index.js";
 import { ProviderEnums } from "../../common/index.js";
 import { roleEnums } from "../../common/index.js";
+import { twoStepVerification } from "../../modules/auth/auth.service.js";
 
 const userSchema = mongoose.Schema({
   firstName: {
@@ -21,15 +22,17 @@ const userSchema = mongoose.Schema({
     required: true,
     unique: true,
   },
-  // Trying to make the user store the image (failed)
-  // img:
-  // {
-  //       data: Buffer,
-  //       contentType: String
-  // },
   password: {
     type: String,
     required: true,
+  },
+  shareProfileName: {
+    type: String,
+    required: true,
+    unique: true,
+  },
+  image: {
+    type: String,
   },
   phone: {
     type: String,
@@ -51,6 +54,18 @@ const userSchema = mongoose.Schema({
     type: String,
     enum: Object.values(roleEnums),
     default: roleEnums.User,
+  },
+  isVerified: {
+    type: Boolean,
+    default: false,
+  },
+  twoStepVerification: {
+    type: Boolean,
+    default: false,
+  },
+  viewCount: {
+    type: Number,
+    default: 0,
   },
 });
 
