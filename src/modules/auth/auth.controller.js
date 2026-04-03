@@ -76,7 +76,7 @@ router.post("/send-otp-again", async (req, res) => {
   }
 });
 
-router.post("/two-step-verification", auth, async (req, res) => {
+router.put("/two-step-verification", auth, async (req, res) => {
   let data = await twoStepVerification(req.userId);
   SuccessResponse({
     res,
@@ -96,7 +96,7 @@ router.post("/verify-two-step-otp", async (req, res) => {
   });
 });
 
-router.post("/disable-two-step-verification", auth, async (req, res) => {
+router.put("/disable-two-step-verification", auth, async (req, res) => {
   let data = await disableTwoStepVerification(req.userId);
   SuccessResponse({
     res,

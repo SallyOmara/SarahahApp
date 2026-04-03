@@ -1,0 +1,773 @@
+{
+  "info": {
+    "_postman_id": "02c5131b-a45b-440b-8fa2-9cae8f956b5e",
+    "name": "SarahahApp_Collectioln",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "46661261"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "let responce = pm.response.json();\r",
+                  "pm.environment.set(\"BEARER_ACCESS_TOKEN\", responce.data.accessToken);\r",
+                  "pm.environment.set(\"BEARER_REFRESH_TOKEN\", responce.data.refreshToken);\r",
+                  "console.log(\"token Saved\")"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"sallyahmedomara15@gmail.com\",\r\n  \"password\": \"Sallyy@12345\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_URL}}/auth/login",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Signup",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "userName",
+                  "value": "Sally Omara",
+                  "type": "text",
+                  "uuid": "083d97c3-7c3e-42dd-945d-743f5515673d"
+                },
+                {
+                  "key": "email",
+                  "value": "sallyahmedomaraaa@gmail.com",
+                  "type": "text",
+                  "uuid": "c6c64b92-f39d-4f20-babe-0829fbb35361"
+                },
+                {
+                  "key": "age",
+                  "value": "25",
+                  "type": "text",
+                  "uuid": "912a30ce-f340-4deb-a41f-249512055c6f"
+                },
+                {
+                  "key": "shareProfileName",
+                  "value": "sallyOmaraaaa",
+                  "type": "text",
+                  "uuid": "cb0f4ffb-c7c1-4beb-9d6c-2126b582cea5"
+                },
+                {
+                  "key": "password",
+                  "value": "Sally@12345",
+                  "type": "text",
+                  "uuid": "c74c2e1f-6742-4559-b0fe-318f83fa74eb"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_URL}}/auth/signup",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "auth",
+                "signup"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Signup Copy",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"test\" :\"helloooo\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_URL}}/auth/signup/gmail",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "auth",
+                "signup",
+                "gmail"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get User By ID",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5YmRjNWM5M2NhNzk3Y2Q0YmVkMmUxMiIsImlhdCI6MTc3NDA0NDYzNiwiZXhwIjoxNzc0MDQ2NDM2LCJhdWQiOiJVc2VyIn0.lEnoyvxhuoj5uXaxRsmiI9dtthIgF2iRHYJFrz8dKgo",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5YTIwMDNjNjMxNjYwMzU0ODRjM2QxNCIsImlhdCI6MTc3MjIyNDU5MywiZXhwIjoxNzcyMjI2MzkzLCJhdWQiOiJVc2VyIn0.KdweIRFK3YU94gmrLkrJhNAVXEvtmvFFUJkZPha-OEY",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/auth/get-user-by-id",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "get-user-by-id"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Generate Access Token",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5YmRjNWM5M2NhNzk3Y2Q0YmVkMmUxMiIsImlhdCI6MTc3NDA0NTI0NywiZXhwIjoxODA1NjAyODQ3LCJhdWQiOiJVc2VyIn0.JdfS4dSXVgKM7atBRDQaN8Wb0yL5hBm8GqmmoiLD07M",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5YmRjNWM5M2NhNzk3Y2Q0YmVkMmUxMiIsImlhdCI6MTc3NDA0NDYzNiwiZXhwIjoxODA1NjAyMjM2LCJhdWQiOiJVc2VyIn0.YidXXWfI3sT7kMoGsl1aBfqlWGWs22opotZr7N0eqaQ",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:3000/auth/generate-access-token",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "generate-access-token"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5Y2IxYjIwNzYxM2QwY2VjM2JkNTM3ZSIsImlhdCI6MTc3NDkxOTQ3NiwiZXhwIjoxNzc0OTIxMjc2LCJhdWQiOiJVc2VyIn0.qP5KeYnnChreNpcLKM8okYsjR5ntr8LWHeg_jGke96k",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"ahmeddddOmaraa@test.com\",\r\n  \"password\": \"Ahmed@123\"\r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/auth/logout",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify OTP",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"sallyahmedomara15@gmail.com\",\r\n  \"code\" : \"4631\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/auth/verify-otp",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "verify-otp"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"sallyahmedomara15@gmail.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/auth/forgot-password",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "forgot-password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reset Password",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"sallyahmedomara15@gmail.com\",\r\n    \"otp\" : \"8950\",\r\n    \"password\" : \"Sallyy@12345\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/auth/reset-password",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "auth",
+                "reset-password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Send OTP Again",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "userName",
+                  "value": "Sally Omara",
+                  "type": "text",
+                  "uuid": "da154b2c-8943-44e3-aa8b-d4815334ae08"
+                },
+                {
+                  "key": "email",
+                  "value": "sallyahmedomara15@gmail.com",
+                  "type": "text",
+                  "uuid": "197d0837-a519-4cfe-984f-eacf106e0da9"
+                },
+                {
+                  "key": "age",
+                  "value": "25",
+                  "type": "text",
+                  "uuid": "855b4185-43af-4fa1-999d-929fa5b2695c"
+                },
+                {
+                  "key": "shareProfileName",
+                  "value": "sallyOmaraaaa",
+                  "type": "text",
+                  "uuid": "bc406af9-e446-470b-b355-ff21c414e581"
+                },
+                {
+                  "key": "password",
+                  "value": "Sally@Omara",
+                  "type": "text",
+                  "uuid": "d7eaaa9a-dc00-48fa-a0c7-04f614a55cd7"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_URL}}/auth/send-otp-again",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "auth",
+                "send-otp-again"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Two Step Verification",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_URL}}/auth/two-step-verification",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "auth",
+                "two-step-verification"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Disable Two Step Verification",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_URL}}/auth/disable-two-step-verification",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "auth",
+                "disable-two-step-verification"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Two Step OTP",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"code\" : \"4631\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_URL}}/auth/verify-two-step-otp",
+              "host": [
+                "{{base_URL}}"
+              ],
+              "path": [
+                "auth",
+                "verify-two-step-otp"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Message",
+      "item": [
+        {
+          "name": "Send Message",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "message",
+                  "value": "test testtttt",
+                  "type": "text",
+                  "uuid": "af2edd92-33f1-45db-87e5-0a050f37cee5"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "uuid": "733094aa-dc82-495d-aeff-2ccf8f21b09e",
+                  "src": "/D:/My IPhone Data/202202_c/IMG_4087.JPG"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3000/msg/send-msg/69c971f70d545e7c19ac7d1f",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "msg",
+                "send-msg",
+                "69c971f70d545e7c19ac7d1f"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All User Messages",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5YmRjNWM5M2NhNzk3Y2Q0YmVkMmUxMiIsImlhdCI6MTc3NDMwODg4MSwiZXhwIjoxNzc0MzEwNjgxLCJhdWQiOiJVc2VyIn0.dllJAfTJk0Wrx31-129ZDDH30XkMUX-LipS5sMQJLfY",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/msg/get-all-msgs",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "msg",
+                "get-all-msgs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Message By ID",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5YmRjNWM5M2NhNzk3Y2Q0YmVkMmUxMiIsImlhdCI6MTc3NDMwODg4MSwiZXhwIjoxNzc0MzEwNjgxLCJhdWQiOiJVc2VyIn0.dllJAfTJk0Wrx31-129ZDDH30XkMUX-LipS5sMQJLfY",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/msg/get-msg-by-id/69be1bd39b8c7524cb95d964",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "msg",
+                "get-msg-by-id",
+                "69be1bd39b8c7524cb95d964"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Message",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5YmRjNWM5M2NhNzk3Y2Q0YmVkMmUxMiIsImlhdCI6MTc3NDMwOTY4NSwiZXhwIjoxNzc0MzExNDg1LCJhdWQiOiJVc2VyIn0.r8ssPV4Vn-MLEaysZckTJ3Kp9FNgK_juT8yKV2JYZFc",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/msg/delete-msg/69be1bd39b8c7524cb95d964",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "msg",
+                "delete-msg",
+                "69be1bd39b8c7524cb95d964"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "User",
+      "item": [
+        {
+          "name": "Get URL Profile",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5Y2IxYjIwNzYxM2QwY2VjM2JkNTM3ZSIsImlhdCI6MTc3NDkxOTQ3NiwiZXhwIjoxNzc0OTIxMjc2LCJhdWQiOiJVc2VyIn0.qP5KeYnnChreNpcLKM8okYsjR5ntr8LWHeg_jGke96k",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/user/get-url-profile",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "user",
+                "get-url-profile"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get User Data",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"shareProfileLink\" : \"http://localhost:3000/sallyOmaraaaa\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/user/get-user-data",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "user",
+                "get-user-data"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5Yzk3MWY3MGQ1NDVlN2MxOWFjN2QxZiIsImlhdCI6MTc3NDgxOTQxOCwiZXhwIjoxNzc0ODIxMjE4LCJhdWQiOiJVc2VyIn0._nPr-Zq_Hbd4cSisIGj9mWZ9-_XJbndDCgdrxOlcry8",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "firstName",
+                  "value": "sallllly",
+                  "type": "text",
+                  "uuid": "76118e50-2425-4067-b62b-5446df5433d9"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3000/user/update-user",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "user",
+                "update-user"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5Y2I1OTk1ZGM5NWJlNjc5ZTU3MDczYiIsImlhdCI6MTc3NTEwMjM4MiwiZXhwIjoxNzc1MTA0MTgyLCJhdWQiOiJVc2VyIn0.d6Y0pHwMHs5IejKP2fvzE3Ihs5K1mb-f1wFuRti5Rgo",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": []
+            },
+            "url": {
+              "raw": "http://localhost:3000/user/delete-user",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "user",
+                "delete-user"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
